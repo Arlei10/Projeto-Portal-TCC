@@ -1,5 +1,7 @@
 package com.ifba.Gerenciador_TCC.notificacao.service;
 
+import com.ifba.Gerenciador_TCC.notificacao.service.EmailService;
+import com.ifba.Gerenciador_TCC.notificacao.tipoenummensagem.TipoMensagem;
 import com.ifba.Gerenciador_TCC.notificacao.domain.entity.Notificacao;
 import com.ifba.Gerenciador_TCC.notificacao.repository.NotificacaoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +15,9 @@ public class NotificacaoService {
 
     @Autowired
     private NotificacaoRepository notificacaoRepository;
+
+    @Autowired
+    private EmailService emailService;
 
     public List<Notificacao> listarNotificacoes() {
         return notificacaoRepository.findAll();
@@ -30,6 +35,7 @@ public class NotificacaoService {
         return notificacaoRepository.findByDestinatario(emailUsuario);
     }
 
+    
     public void criarNotificacao(String remetente, String destinatario, String assunto, String mensagem) {
         Notificacao notificacao = Notificacao.builder()
                 .remetente(remetente)
@@ -41,7 +47,11 @@ public class NotificacaoService {
                 .build();
         notificacaoRepository.save(notificacao);
     }
-
+    
+   public void enviarNotificacao(String destinatario, TipoMensagem tipoMensagem, String remetenteNotificacao) {
+        this.criarNotificacao(remetenteNotificacao, destinatario, tipoMensagem.getAssunto(), tipoMensagem.gerarMensagem());
+        emailService.enviarEmail(destinatario, tipoMensagem, remetenteNotificacao);
+    }
 
     public Long contarNaoVisualizadasPorUsuario(String emailUsuario) {
         return notificacaoRepository.countByDestinatarioAndVisualizadoFalse(emailUsuario);

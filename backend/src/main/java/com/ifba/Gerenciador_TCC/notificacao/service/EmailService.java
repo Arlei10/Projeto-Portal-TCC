@@ -1,4 +1,4 @@
-package com.ifba.Gerenciador_TCC.email.service;
+package com.ifba.Gerenciador_TCC.notificacao.service;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
@@ -10,8 +10,7 @@ import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 
-import com.ifba.Gerenciador_TCC.email.tipoenum.TipoMensagem;
-import com.ifba.Gerenciador_TCC.notificacao.service.NotificacaoService;
+import com.ifba.Gerenciador_TCC.notificacao.tipoenummensagem.TipoMensagem;
 
 @Service
 public class EmailService {
@@ -19,8 +18,6 @@ public class EmailService {
     @Autowired
     private JavaMailSender mailSender;
 
-    @Autowired
-    private NotificacaoService notificacaoService;
 
     @Value("${spring.mail.username}")
     private String remetente;
@@ -41,9 +38,7 @@ public class EmailService {
             simpleMailMessage.setTo(destinatario);
             simpleMailMessage.setSubject(assunto);
             simpleMailMessage.setText(mensagem);
-    
             mailSender.send(simpleMailMessage);
-            notificacaoService.criarNotificacao(remetenteNotificacao, destinatario, assunto, mensagem);
     
         } catch (Exception e) {
             e.printStackTrace(); 

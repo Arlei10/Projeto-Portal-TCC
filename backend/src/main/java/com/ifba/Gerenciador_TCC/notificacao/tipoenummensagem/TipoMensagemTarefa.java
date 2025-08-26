@@ -1,4 +1,4 @@
-package com.ifba.Gerenciador_TCC.email.tipoenum;
+package com.ifba.Gerenciador_TCC.notificacao.tipoenummensagem;
 
 import com.ifba.Gerenciador_TCC.tarefa.domain.dto.TarefaDTO;
 import com.ifba.Gerenciador_TCC.tarefa.domain.entity.Tarefa;

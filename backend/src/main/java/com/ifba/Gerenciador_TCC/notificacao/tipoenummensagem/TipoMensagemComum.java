@@ -1,4 +1,4 @@
-package com.ifba.Gerenciador_TCC.email.tipoenum;
+package com.ifba.Gerenciador_TCC.notificacao.tipoenummensagem;
 
 public class TipoMensagemComum extends TipoMensagem {
     private final String mensagem;

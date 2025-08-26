@@ -46,7 +46,7 @@ public class EmailService {
             notificacaoService.criarNotificacao(remetenteNotificacao, destinatario, assunto, mensagem);
     
         } catch (Exception e) {
-            e.printStackTrace(); // você pode logar isso em um logger se preferir
+            e.printStackTrace(); 
         }
     }
 }

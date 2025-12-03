@@ -25,10 +25,6 @@ public class UsuarioController implements UsuarioControllerApi {
     @Autowired
     private TarefaService tarefaService;
 
-    @PostMapping("/login")
-    public ResponseEntity<?> login(@RequestBody LoginRequest loginRequest) {
-        return usuarioService.login(loginRequest);
-    }
 
     @GetMapping
     public ResponseEntity<List<Usuario>> getAllUsuarios() {

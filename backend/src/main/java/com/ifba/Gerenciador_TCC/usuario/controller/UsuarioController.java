@@ -6,7 +6,6 @@ import com.ifba.Gerenciador_TCC.usuario.domain.dto.UsuarioDTO;
 import com.ifba.Gerenciador_TCC.usuario.interfaces.UsuarioControllerApi;
 import com.ifba.Gerenciador_TCC.usuario.domain.entity.Usuario;
 import com.ifba.Gerenciador_TCC.usuario.service.UsuarioService;
-import com.ifba.Gerenciador_TCC.login.domain.LoginRequest;
 
 import java.util.List;
 

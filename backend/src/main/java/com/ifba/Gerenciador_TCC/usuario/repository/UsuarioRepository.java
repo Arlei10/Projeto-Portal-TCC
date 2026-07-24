@@ -13,6 +13,8 @@ import java.util.Optional;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     Optional<Usuario> findByEmail(String email);
 
+    Optional<Usuario> findByIdentitySubject(String identitySubject);
+
     Optional<Usuario> findByTipoUsuario(TipoUsuario tipoUsuario);
 
     @Query("SELECT u FROM Usuario u LEFT JOIN FETCH Orientador o ON u.id = o.id LEFT JOIN FETCH Orientando or ON u.id = or.id WHERE u.id = :id")

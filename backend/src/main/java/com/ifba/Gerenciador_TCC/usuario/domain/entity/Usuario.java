@@ -1,5 +1,6 @@
 package com.ifba.Gerenciador_TCC.usuario.domain.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.ifba.Gerenciador_TCC.tipoenum.TipoUsuario;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotEmpty;
@@ -22,9 +23,9 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false)
-    @NotEmpty(message = "O campo 'senha' não pode estar vazio.")
-    private String senha;
+    @Column(name = "identity_subject", unique = true)
+    @JsonIgnore
+    private String identitySubject;
 
     @Column(nullable = false)
     @NotEmpty(message = "O campo 'nome' não pode estar vazio.")

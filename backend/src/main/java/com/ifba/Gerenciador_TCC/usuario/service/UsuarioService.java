@@ -86,6 +86,12 @@ public class UsuarioService implements UsuarioServiceApi {
         return Optional.of(usuarioRepository.findByEmail(email).orElseThrow(() -> new NotFoundException("Usuário não encontrado")));
     }
 
+    @Override
+    public Usuario findByIdentitySubject(String identitySubject) {
+        return usuarioRepository.findByIdentitySubject(identitySubject)
+                .orElseThrow(() -> new NotFoundException("Identidade sem usuário acadêmico associado"));
+    }
+
     public Optional<Usuario> findByTipoUsuario(TipoUsuario tipoUsuario) {
         return usuarioRepository.findByTipoUsuario(tipoUsuario);
     }

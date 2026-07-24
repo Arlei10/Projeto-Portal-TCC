@@ -1,14 +1,30 @@
-INSERT INTO usuario (id, nome, email, telefone, senha, tipo_usuario)
+ALTER TABLE usuario DROP COLUMN IF EXISTS senha;
+
+INSERT INTO usuario (id, nome, email, telefone, identity_subject, tipo_usuario)
 VALUES 
-(1, 'Leandro', 'leandro@gmail.com', '75999999999', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'COORDENADOR'),
-(2, 'Alex', 'alex@gmail.com','75999999999','$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTADOR'),
-(3, 'Rian Fonseca', 'rian@gmail.com', '75998123456', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTANDO'),
-(4, 'Pedro Carlos', 'pedro@gmail.com', '75998234567', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTANDO'),
-(5, 'Guilherme Sampaio', 'guilherme@gmail.com', '75998345678', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTANDO'),
-(6, 'Gabriel Moreira', 'gabriel@gmail.com', '75998456789', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTANDO'),
-(7, 'Árlei Nóbrega', 'arlei@gmail.com', '75998567890', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTANDO'),
-(8, 'Yuri Pepe', 'pepeyuri2003@gmail.com', '75998678901', '$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue', 'ORIENTANDO')
+(1, 'Coordenador Demo', 'coordenador@example.com', '75000000001', '11111111-1111-4111-8111-111111111111', 'COORDENADOR'),
+(2, 'Orientador Demo', 'orientador@example.com', '75000000002', '22222222-2222-4222-8222-222222222222', 'ORIENTADOR'),
+(3, 'Orientando Demo 1', 'orientando1@example.com', '75000000003', '33333333-3333-4333-8333-333333333333', 'ORIENTANDO'),
+(4, 'Orientando Demo 2', 'orientando2@example.com', '75000000004', '44444444-4444-4444-8444-444444444444', 'ORIENTANDO'),
+(5, 'Orientando Demo 3', 'orientando3@example.com', '75000000005', '55555555-5555-4555-8555-555555555555', 'ORIENTANDO'),
+(6, 'Orientando Demo 4', 'orientando4@example.com', '75000000006', '66666666-6666-4666-8666-666666666666', 'ORIENTANDO'),
+(7, 'Orientando Demo 5', 'orientando5@example.com', '75000000007', '77777777-7777-4777-8777-777777777777', 'ORIENTANDO'),
+(8, 'Orientando Demo 6', 'orientando6@example.com', '75000000008', '88888888-8888-4888-8888-888888888888', 'ORIENTANDO')
 ON CONFLICT (id) DO NOTHING;
+
+UPDATE usuario
+SET identity_subject = CASE id
+    WHEN 1 THEN '11111111-1111-4111-8111-111111111111'
+    WHEN 2 THEN '22222222-2222-4222-8222-222222222222'
+    WHEN 3 THEN '33333333-3333-4333-8333-333333333333'
+    WHEN 4 THEN '44444444-4444-4444-8444-444444444444'
+    WHEN 5 THEN '55555555-5555-4555-8555-555555555555'
+    WHEN 6 THEN '66666666-6666-4666-8666-666666666666'
+    WHEN 7 THEN '77777777-7777-4777-8777-777777777777'
+    WHEN 8 THEN '88888888-8888-4888-8888-888888888888'
+END
+WHERE id BETWEEN 1 AND 8
+  AND identity_subject IS NULL;
 
 ALTER SEQUENCE IF EXISTS usuario_id_seq RESTART WITH 9;
 

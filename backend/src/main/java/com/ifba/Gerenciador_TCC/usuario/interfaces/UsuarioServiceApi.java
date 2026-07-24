@@ -19,4 +19,6 @@ public interface UsuarioServiceApi {
 
     Optional<Usuario> findByEmail(String email);
 
+    Usuario findByIdentitySubject(String identitySubject);
+
 }

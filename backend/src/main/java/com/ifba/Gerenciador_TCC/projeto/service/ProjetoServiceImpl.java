@@ -16,6 +16,8 @@ import com.ifba.Gerenciador_TCC.projeto.domain.entity.Projeto;
 import com.ifba.Gerenciador_TCC.projeto.interfaces.ProjetoService;
 import com.ifba.Gerenciador_TCC.projeto.repository.ProjetoRepository;
 import com.ifba.Gerenciador_TCC.tarefa.service.TarefaService;
+import com.ifba.Gerenciador_TCC.tipoenum.TipoUsuario;
+import com.ifba.Gerenciador_TCC.usuario.domain.entity.Usuario;
 import com.ifba.Gerenciador_TCC.usuario.interfaces.UsuarioServiceApi;
 
 @Service
@@ -62,6 +64,32 @@ public class ProjetoServiceImpl implements ProjetoService {
         return projetos.stream()
                 .map(ProjetoDTOBuilder::buildProjetoDTO)
                 .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<ProjetoDTO> listarProjetosVinculados(Usuario usuario) {
+        return findProjetosVinculados(usuario).stream()
+                .map(ProjetoDTOBuilder::buildProjetoDTO)
+                .collect(Collectors.toList());
+    }
+
+    @Override
+    public List<InfoProjetoDTO> listarInformacoesProjetosVinculados(Usuario usuario) {
+        return findProjetosVinculados(usuario).stream()
+                .map(projeto -> InfoProjetoDTOBuilder.buildInfoProjetoDTO(projeto, tarefaService))
+                .collect(Collectors.toList());
+    }
+
+    private List<Projeto> findProjetosVinculados(Usuario usuario) {
+        if (usuario.getTipoUsuario() == TipoUsuario.COORDENADOR) {
+            return projetoRepository.findAll();
+        } else if (usuario.getTipoUsuario() == TipoUsuario.ORIENTADOR) {
+            return projetoRepository.findByOrientadorId(usuario);
+        } else if (usuario.getTipoUsuario() == TipoUsuario.ORIENTANDO) {
+            Projeto projeto = projetoRepository.findByOrientandoId(usuario);
+            return projeto == null ? List.of() : List.of(projeto);
+        }
+        return List.of();
     }
 
     @Override

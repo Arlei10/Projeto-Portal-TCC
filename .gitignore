@@ -1,0 +1,31 @@
+# IDEs and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Generated build and dependency directories
+**/target/
+**/node_modules/
+**/dist/
+**/.angular/
+**/__pycache__/
+*.py[cod]
+
+# Local and sensitive configuration
+.env
+.env.*
+!.env.example
+**/application-local.properties
+**/application-*.local.properties
+**/*.jks
+**/*.p12
+**/*.pfx
+**/*.pem
+**/*.key
+
+# Temporary work products
+tmp/
+.codex-docx-work/
+.local-runtime/

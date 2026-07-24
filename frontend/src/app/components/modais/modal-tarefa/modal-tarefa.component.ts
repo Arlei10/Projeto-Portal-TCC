@@ -98,7 +98,7 @@ export class ModalTarefa implements OnInit {
   }
 
   salvarTarefa() {
-    const infoProjeto = JSON.parse(localStorage.getItem('infoProjeto') || '{}');
+    const infoProjeto = JSON.parse(sessionStorage.getItem('infoProjeto') || '{}');
     const tarefa: Tarefa = this.tarefaForm.value;
   
     tarefa.projetoId = infoProjeto.id;
@@ -135,7 +135,7 @@ export class ModalTarefa implements OnInit {
   }
 
   uploadArquivos(tarefaId: number) {
-    const infoProjeto = JSON.parse(localStorage.getItem('infoProjeto') || '{}');
+    const infoProjeto = JSON.parse(sessionStorage.getItem('infoProjeto') || '{}');
   
     this.arquivos.forEach(arquivo => {
       const formData = new FormData();

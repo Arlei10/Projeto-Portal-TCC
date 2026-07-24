@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ModalService } from '../../services/modal.service';
-import { Router } from '@angular/router';
 import { NgClass } from '@angular/common';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-dropdown',
@@ -13,7 +13,7 @@ export class DropdownComponent {
   @Input() tipoPerfilModal: string = '';
   isVisible: boolean = false;
 
-  constructor( public modalService: ModalService, private router: Router){
+  constructor(public modalService: ModalService, private readonly authService: AuthService){
     
   }
 
@@ -22,8 +22,7 @@ export class DropdownComponent {
   }
 
   Logout(): void {
-    localStorage.clear();
-    this.router.navigate(['/login']);
+    this.authService.logout();
   }
 
 }

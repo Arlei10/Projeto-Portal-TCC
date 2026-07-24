@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { GanttChartServiceService } from './pages/etapas/gantt-chart.service.service';
+import { GanttChartService } from './pages/etapas/gantt-chart.service.service';
 
-describe('GanttChartServiceService', () => {
-  let service: GanttChartServiceService;
+describe('GanttChartService', () => {
+  let service: GanttChartService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(GanttChartServiceService);
+    service = TestBed.inject(GanttChartService);
   });
 
   it('should be created', () => {

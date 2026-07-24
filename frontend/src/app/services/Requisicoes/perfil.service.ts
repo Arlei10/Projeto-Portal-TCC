@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { Usuario } from '../../model/Usuario';
 
 @Injectable({
@@ -11,8 +11,6 @@ export class PerfilService {
   constructor(private http: HttpClient) {}
 
   getDadosUsuario(): Observable<Usuario> {
-    const idUsuario = localStorage.getItem('idUsuario');
-    const url = `${environment.perfilURL}${idUsuario}`;
-    return this.http.get<Usuario>(url);
+    return this.http.get<Usuario>(environment.perfilURL);
   }
 }

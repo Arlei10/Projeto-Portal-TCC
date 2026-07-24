@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { catchError, Observable, of, Subject } from 'rxjs';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { Notificacao } from '../../model/Notificacao';
 
 @Injectable({
@@ -17,9 +17,9 @@ export class MensagensService {
   constructor(private http: HttpClient) { }
 
   obterNotificacoes(): Observable<Notificacao[]> {
-    const email = localStorage.getItem('email');
+    const email = sessionStorage.getItem('email');
     if (!email) {
-      throw new Error('Email não encontrado no localStorage');
+      throw new Error('Email não encontrado na sessão');
     }
     return this.http.get<Notificacao[]>(`${this.apiUrl}/${email}`);
   }
@@ -41,10 +41,10 @@ export class MensagensService {
   }
 
   buscarQuantidadeNaoVisualizadas(): Observable<number> {
-    const email = localStorage.getItem('email');
+    const email = sessionStorage.getItem('email');
 
     if (!email) {
-      console.error('Email não encontrado no localStorage');
+      console.error('Email não encontrado na sessão');
       return of(0); // Retorna 0 se não tiver email
     }
 

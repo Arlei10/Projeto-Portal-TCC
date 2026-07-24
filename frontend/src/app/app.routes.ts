@@ -9,12 +9,16 @@ import { DashboardOrientandoComponent } from './pages/dashboard-orientando/dashb
 import { GestaoProjetoComponent } from './pages/gestao-projeto/gestao-projeto.component';
 import { BancoDocumentosComponent } from './pages/banco-documentos/banco-documentos.component';
 import { QuadroTarefasComponent } from './pages/quadro-tarefas/quadro-tarefas.component';
+import { AuthCallbackComponent } from './auth/auth-callback.component';
+import { ForbiddenComponent } from './auth/forbidden.component';
+import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: '/login', pathMatch: 'full' },
     {
       path: 'home',
       component: HomeComponent,
+      canActivate: [authGuard],
       children: [
         { path: 'dashboardOrientador', component: DashboardOrientadorComponent, outlet: 'dashboard' },
         { path: 'dashboardOrientando', component: DashboardOrientandoComponent, outlet: 'dashboard' },
@@ -24,5 +28,8 @@ export const routes: Routes = [
         { path: 'mensagens', component: MensagensComponent, outlet: 'dashboard' },
       ]
     },
-    { path: 'login', component: LoginComponent }
+    { path: 'login', component: LoginComponent },
+    { path: 'auth/callback', component: AuthCallbackComponent },
+    { path: 'forbidden', component: ForbiddenComponent },
+    { path: '**', redirectTo: '/login' },
   ];

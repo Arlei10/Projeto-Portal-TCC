@@ -1,95 +1,39 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
-import { NgIf } from '@angular/common';
-import { Router } from '@angular/router';
-import { LoginService } from '../../services/Requisicoes/login.service';
-import { LoginRequest } from '../../model/login-request.model';
 import { CommonModule } from '@angular/common';
-import {projetoService } from '../../services/Requisicoes/projetoService';
-import { infoProjeto } from '../../model/infoProjeto';
+import { Router } from '@angular/router';
+import { AuthService } from '../../auth/auth.service';
 
 @Component({
   selector: 'app-login-form',
   standalone: true,
-  imports: [ReactiveFormsModule, HttpClientModule, NgIf, CommonModule],
+  imports: [CommonModule],
   templateUrl: './login-form.component.html',
   styles: []
 })
 export class LoginFormComponent {
-  loginForm: FormGroup;
   errorMessage: string | null = null;
-  projetoId!: number;
 
-  constructor(private loginService: LoginService, private router: Router, private projetoService: projetoService) {
-    this.loginForm = new FormGroup({
-      email: new FormControl('', {
-        validators: [Validators.email, Validators.required],
-      }),
-      password: new FormControl('', {
-        validators: [Validators.required, Validators.minLength(6)]
-      })
-    });
-  }
+  constructor(
+    private readonly authService: AuthService,
+    private readonly router: Router,
+  ) {}
 
-  dismissToast() {
-    this.errorMessage = null;
-  }
-
-  get emailIsValid() {
-    return (
-      this.loginForm.controls['email'].touched &&
-      this.loginForm.controls['email'].dirty &&
-      this.loginForm.controls['email'].invalid
-    );
-  }
-
-  get passwordIsValid() {
-    return (
-      this.loginForm.controls['password'].touched &&
-      this.loginForm.controls['password'].dirty &&
-      this.loginForm.controls['password'].invalid
-    );
-  }
-
-
-  onSubmit() {
-    if (this.loginForm.valid) {
-      const loginInfo: LoginRequest = {
-        email: this.loginForm.get('email')?.value,
-        senha: this.loginForm.get('password')?.value
-      };
-
-      this.loginService.login(loginInfo).subscribe({
-        next: (response) => {
-          
-          localStorage.clear;
-          localStorage.setItem('jwtToken', response.jwtToken);
-          localStorage.setItem('idUsuario', response.usuarioId);
-          localStorage.setItem('email', this.loginForm.get('email')?.value);
-
-          switch (response.tipoUsuario) {
-            case 'COORDENADOR':
-            case 'ORIENTANDO':
-              this.router.navigate(['/home', { outlets: { dashboard: ['dashboardOrientando'] } }]);
-              break;
-            case 'ORIENTADOR':
-              this.router.navigate(['/home', { outlets: { dashboard: 'dashboardOrientador' } }]);
-              break;
-            default:
-              console.warn('Tipo de usuário desconhecido:', response.tipoUsuario);
-          }
-        },
-        error: (error) => {
-          console.log('Erro ao realizar login:', error);
-          this.errorMessage = 'Login ou senha inválidos';
-        }
-      });
-
+  ngOnInit(): void {
+    if (this.authService.isAuthenticated()) {
+      void this.router.navigate(['/auth/callback']);
+    } else if (this.authService.hasInitializationFailed()) {
+      this.errorMessage = 'O servidor de identidade não está disponível.';
     }
   }
 
-  getControl(name: string): FormControl {
-    return this.loginForm.get(name) as FormControl;
+  dismissToast(): void {
+    this.errorMessage = null;
+  }
+
+  async onSubmit(): Promise<void> {
+    await this.authService.login();
+    if (this.authService.hasInitializationFailed()) {
+      this.errorMessage = 'O servidor de identidade não está disponível.';
+    }
   }
 }

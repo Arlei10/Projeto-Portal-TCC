@@ -1,6 +1,9 @@
 {
   "name": "teacher-dashboard",
   "version": "0.0.0",
+  "engines": {
+    "node": "^18.13.0 || ^20.9.0"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -22,6 +25,7 @@
     "@angular/router": "^17.0.0",
     "@syncfusion/ej2-angular-gantt": "^29.1.37",
     "@syncfusion/ej2-base": "^29.1.36",
+    "angular-oauth2-oidc": "17.0.2",
     "cldr-data": "^36.0.2",
     "flowbite": "^3.1.2",
     "rxjs": "~7.8.0",

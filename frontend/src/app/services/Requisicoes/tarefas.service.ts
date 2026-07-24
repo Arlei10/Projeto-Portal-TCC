@@ -1,7 +1,7 @@
 import { Tarefa } from './../../model/Tarefa';
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { projetoService } from './projetoService';
 import { MensagensService } from './mensagens.service';
 import { BehaviorSubject, catchError, Observable, tap, throwError } from 'rxjs';
@@ -56,7 +56,7 @@ export class TarefasService {
   }
 
   adicionarTarefa(novaTarefa: Tarefa): Observable<Tarefa> {
-    return this.http.post<Tarefa>(`${this.baseUrl}?idUsuario=${localStorage.getItem('idUsuario')}`, novaTarefa).pipe(
+    return this.http.post<Tarefa>(`${this.baseUrl}?idUsuario=${sessionStorage.getItem('idUsuario')}`, novaTarefa).pipe(
       tap(() => {
         this.listaTarefasPorProjeto();
         this.mensagensService.atualizarNotificacoes();
@@ -71,7 +71,7 @@ export class TarefasService {
 
   atualizarTarefa(tarefaModificada: Tarefa): Observable<Tarefa> {
     console.log(tarefaModificada)
-    return this.http.put<Tarefa>(`${this.baseUrl}/${tarefaModificada.id}?idUsuario=${localStorage.getItem('idUsuario')}`, tarefaModificada).pipe(
+    return this.http.put<Tarefa>(`${this.baseUrl}/${tarefaModificada.id}?idUsuario=${sessionStorage.getItem('idUsuario')}`, tarefaModificada).pipe(
       tap(() => {
         console.log("ATUALIZANDO")  
         this.listaTarefasPorProjeto();
@@ -89,7 +89,7 @@ export class TarefasService {
     const tarefaSelecionada = this._tarefaSelecionada$.getValue();
     if (!tarefaSelecionada) return;
 
-    this.http.delete(`${this.baseUrl}/${tarefaSelecionada.id}?idUsuario=${localStorage.getItem('idUsuario')}`).subscribe({
+    this.http.delete(`${this.baseUrl}/${tarefaSelecionada.id}?idUsuario=${sessionStorage.getItem('idUsuario')}`).subscribe({
       next: () => {
         this.listaTarefasPorProjeto();
         this.mensagensService.atualizarNotificacoes();

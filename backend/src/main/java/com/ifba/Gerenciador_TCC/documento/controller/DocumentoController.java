@@ -16,7 +16,6 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/documentos")
 @RequiredArgsConstructor
-@CrossOrigin(origins = "*", allowedHeaders = "*")
 public class DocumentoController {
 
     private final IDocumentoService documentoService;

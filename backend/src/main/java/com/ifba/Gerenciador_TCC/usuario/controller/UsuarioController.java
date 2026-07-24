@@ -11,11 +11,13 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import com.ifba.Gerenciador_TCC.security.AuthenticatedAcademicUser;
 
 @RestController
 @RequestMapping("/api/usuarios")
-@CrossOrigin(origins = "*", allowedHeaders = "*")
 public class UsuarioController implements UsuarioControllerApi {
 
     @Autowired
@@ -24,6 +26,13 @@ public class UsuarioController implements UsuarioControllerApi {
     @Autowired
     private TarefaService tarefaService;
 
+    @Autowired
+    private AuthenticatedAcademicUser authenticatedAcademicUser;
+
+    @GetMapping("/me")
+    public ResponseEntity<Usuario> findAuthenticatedUser(Authentication authentication) {
+        return ResponseEntity.ok(authenticatedAcademicUser.require(authentication));
+    }
 
     @GetMapping
     public ResponseEntity<List<Usuario>> getAllUsuarios() {

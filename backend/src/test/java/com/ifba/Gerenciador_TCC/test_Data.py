@@ -6,7 +6,7 @@ faker = Faker()
 
 test_data = {
     "email": {
-        "para": "ifbanotificacao@gmail.com",
+        "para": "notificacao@example.com",
         "tipo": random.choice(["NOTIFICACAO", "ADVERTENCIA", "BOAS_VINDAS"]),
         "remetenteNotificacao": faker.email()
     },
@@ -18,7 +18,6 @@ test_data = {
     },
     "usuario": {
         "id": None,
-        "senha": "$2y$10$Zi2DIVYzxXYmmNvtGJE9WOd7HtWMUz4jXAFz5UUTY4XAiOrnT7uue",
         "nome": faker.name(),
         "email": faker.email(),
         "telefone": faker.phone_number(),

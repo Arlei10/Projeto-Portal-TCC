@@ -3,8 +3,8 @@ import pytest
 
 @pytest.mark.parametrize("endpoint", [
     "/api/notificacoes",
-    "/api/notificacoes/rian@gmail.com",
-    "/api/notificacoes/nao-visualizadas/quantidade/rian@gmail.com",
+    "/api/notificacoes/usuario@example.com",
+    "/api/notificacoes/nao-visualizadas/quantidade/usuario@example.com",
     "/api/usuarios",
     "/api/usuarios/1",
     "/api/usuarios/dados/1",
